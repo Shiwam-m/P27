@@ -1,0 +1,267 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Exact layout geometry from vidit.tech */
+  --sidebar-width: clamp(300px, 23vw, 334px);
+  --panel-inset: 20px;
+  --panel-gap: clamp(22px, 2.4vw, 42px);
+
+  /* Dark theme palette matching Screenshot 150323 (cool slate + teal) */
+  --bg: 17 18 21;                 /* #111215 */
+  --bg-sidebar: 17 18 21;         /* #111215 */
+  --bg-paper: 23 24 29;           /* #17181d */
+  --bg-paper-muted: 20 21 26;     /* #14151a */
+  --bg-secondary: 23 24 29;       /* #17181d */
+  --bg-surface-soft: 23 24 29;    /* #17181d */
+  --bg-tertiary: 30 32 38;        /* #1e2026 */
+  --hard: 39 42 51;               /* #272a33 */
+  --on-hard: 237 237 237;         /* #ededed */
+  --hard-shadow: 7 8 10;          /* #07080a */
+  --soft-shadow: 0 0 0 / 0.35;
+  --foreground: 237 237 237;      /* #ededed */
+  --ink-strong: 245 245 245;      /* #f5f5f5 */
+  --text-secondary: 161 164 174;  /* #a1a4ae */
+  --muted-foreground: 110 114 128;/* #6e7280 */
+  --border: 39 42 51;             /* #272a33 */
+  --border-subtle: 30 33 41;      /* #1e2129 */
+  --accent: 20 184 166;           /* #14b8a6 teal */
+  --accent-subtle: 15 46 43;      /* #0f2e2b */
+  --overlay: 10 11 14;
+  --tape-bg: rgba(255, 255, 255, 0.08);
+
+  color-scheme: dark;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.light {
+  /* Light theme palette — matching slate + teal */
+  --bg: 247 247 246;              /* #f7f7f6 */
+  --bg-sidebar: 247 247 246;
+  --bg-paper: 255 255 255;        /* #ffffff */
+  --bg-paper-muted: 242 242 240;
+  --bg-secondary: 255 255 255;    /* #ffffff */
+  --bg-surface-soft: 255 255 255;
+  --bg-tertiary: 237 237 236;     /* #ededec */
+  --hard: 24 25 27;               /* #18191b */
+  --on-hard: 255 255 255;
+  --hard-shadow: 24 25 27;
+  --soft-shadow: 24 25 27 / 0.08;
+  --foreground: 24 25 27;         /* #18191b */
+  --ink-strong: 15 16 18;
+  --text-secondary: 87 90 101;    /* #575a65 */
+  --muted-foreground: 138 141 152;/* #8a8d98 */
+  --border: 222 223 227;          /* #dedfe3 */
+  --border-subtle: 236 236 238;   /* #ececee */
+  --accent: 13 148 136;           /* #0d9488 */
+  --accent-subtle: 230 246 244;   /* #e6f6f4 */
+  --overlay: 24 25 27;
+  --tape-bg: rgba(222, 223, 227, 0.72);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: rgb(var(--bg));
+  transition: background-color 0.22s;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  @apply font-sans text-foreground antialiased;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Resume PDF button matching Screenshot 150323 */
+.pdf-button {
+  border: 1px solid rgb(var(--border));
+  background-color: rgb(var(--bg-tertiary));
+  color: rgb(var(--foreground));
+  transition: border-color 0.16s, color 0.16s, background-color 0.16s;
+}
+.pdf-button:hover {
+  border-color: rgb(var(--accent));
+  color: rgb(var(--accent));
+}
+
+/* Exact Show More button matching vidit.tech */
+.show-more-button {
+  border: 2px solid rgb(var(--hard));
+  background-color: rgb(var(--hard));
+  color: rgb(var(--on-hard));
+  transition: background-color 0.16s, color 0.16s;
+}
+.show-more-button:hover {
+  background-color: rgb(var(--bg-paper));
+  color: rgb(var(--foreground));
+}
+
+/* Exact sidebar & manuscript shell matching vidit.tech */
+.archive-sidebar {
+  width: var(--sidebar-width);
+  padding: 28px 26px;
+  gap: 26px;
+  background: rgb(var(--bg-sidebar) / 0.97);
+}
+
+.manuscript-shell {
+  min-height: 100vh;
+  padding-inline: 16px;
+}
+
+@media (min-width: 901px) {
+  .manuscript-shell {
+    padding-left: calc(var(--sidebar-width) + var(--panel-gap));
+    padding-right: var(--panel-gap);
+  }
+}
+
+@media (min-width: 1180px) {
+  .manuscript-shell {
+    padding-inline: calc(var(--sidebar-width) + var(--panel-gap));
+  }
+}
+
+.manuscript {
+  width: min(875px, 100%);
+  margin: 0 auto;
+  padding-bottom: 64px;
+}
+
+.manuscript-footer-inner {
+  width: min(875px, 100%);
+  margin: 0 auto;
+}
+
+@media (min-width: 901px) {
+  .manuscript-footer-pad {
+    padding-left: calc(var(--panel-gap));
+    padding-right: var(--panel-gap);
+  }
+}
+
+@media (min-width: 1180px) {
+  .manuscript-footer-pad {
+    padding-left: var(--panel-gap);
+    padding-right: calc(var(--sidebar-width) + var(--panel-gap));
+  }
+}
+
+/* Exact floating author metadata card position */
+.author-metadata-panel {
+  top: 28px;
+  right: var(--panel-inset);
+  width: calc(var(--sidebar-width) - var(--panel-inset));
+}
+
+.author-metadata-panel-collapsed {
+  top: 28px;
+  right: 28px;
+}
+
+/* Hard-shadow utilities matched to vidit.tech */
+.shadow-hard-card {
+  box-shadow: 5px 5px 0 rgb(var(--hard-shadow));
+}
+
+.shadow-hard-institution {
+  box-shadow: 6px 6px 0 rgb(var(--hard-shadow));
+}
+.shadow-hard-institution:hover {
+  box-shadow: 2px 2px 0 rgb(var(--hard-shadow));
+  transform: translate(4px, 4px);
+}
+
+.shadow-hard-float {
+  box-shadow: 7px 7px 0 rgb(var(--hard-shadow));
+}
+.shadow-hard-float:hover {
+  box-shadow: 0 0 0 rgb(var(--hard-shadow));
+  transform: translate(4px, 4px);
+}
+
+.archive-mark {
+  background: rgb(var(--accent) / 0.16);
+  color: rgb(var(--foreground));
+  padding: 0 4px;
+  font-weight: 700;
+}
+
+/* Translucent masking tape accent on top of polaroid frame */
+.polaroid-tape {
+  width: 82px;
+  height: 25px;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  background: var(--tape-bg);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.surface-soft {
+  background: rgb(var(--bg-surface-soft) / 0.4);
+}
+.light .surface-soft {
+  background: rgb(var(--bg-surface-soft) / 0.5);
+}
+
+/* Subtle ruled-lines background matching vidit.tech's achievement stack */
+.ruled-stack {
+  background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.022) 0,
+      rgba(255, 255, 255, 0.022) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    rgb(var(--bg-surface-soft) / 0.4);
+}
+.light .ruled-stack {
+  background: repeating-linear-gradient(
+      to bottom,
+      rgba(28, 27, 27, 0.036) 0,
+      rgba(28, 27, 27, 0.036) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    rgb(var(--bg-surface-soft) / 0.5);
+}
+
+::selection {
+  background: rgb(var(--accent));
+  color: rgb(var(--bg));
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--muted-foreground));
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
