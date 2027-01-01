@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: shiwam-portfolio-api
+    name: shiwam-api
     runtime: python
     rootDir: backend
     plan: free
@@ -8,16 +8,16 @@ services:
     startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: CORS_ORIGINS
-        value: https://shiwam-portfolio.onrender.com
+        value: https://shiwam.onrender.com
 
   - type: web
-    name: shiwam-portfolio
+    name: shiwam
     runtime: static
     rootDir: frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
     envVars:
       - key: VITE_BACKEND_URL
-        value: https://shiwam-portfolio-api.onrender.com
+        value: https://shiwam-api.onrender.com
       - key: VITE_FORMSPREE_URL
         value: https://formspree.io/f/mzegwwqk
